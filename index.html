@@ -2266,6 +2266,6 @@ document.addEventListener("visibilitychange", () => { if (!document.hidden && P.
 route(); tick();
 })();
 </script>
-<script>if("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("sw.js");</script>
+<script>if("serviceWorker" in navigator && location.protocol.startsWith("http")) { navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).then(r => r.update()); let reloaded = false; navigator.serviceWorker.addEventListener("controllerchange", () => { if (!reloaded) { reloaded = true; location.reload(); } }); }</script>
 </body>
 </html>
