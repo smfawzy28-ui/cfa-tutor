@@ -1,5 +1,5 @@
 // Offline cache. Version changes on every build so phones pick up new lessons automatically.
-const CACHE = "cfa-tutor-20261219011427";
+const CACHE = "cfa-tutor-20261219012214";
 const FILES = ["./", "index.html", "firebase-config.js", "manifest.webmanifest", "icon-192.png", "icon-512.png"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())); });
 self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
