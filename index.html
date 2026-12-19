@@ -1450,7 +1450,8 @@ async function syncNow() {
 async function pullContent() {
   if (!SYNC.api || !SYNC.user) return;
   let idx; try { idx = await SYNC.api.getC("_index"); } catch (e) { SYNC.owner = false; return; } // not the owner -> rules refuse
-  SYNC.owner = true; if (!idx || !idx.v) return;
+  const wasOwner = SYNC.owner; SYNC.owner = true; if (!wasOwner && /^#more/.test(location.hash) && !Q) moreView();
+  if (!idx || !idx.v) return;
   const have = (await IDB.get("meta", "cv")) || {}; let changed = false;
   for (const [id, v] of Object.entries(idx.v)) if (have[id] !== v) { const d = await SYNC.api.getC(id); if (d && d.json) { await IDB.put("content", id, JSON.parse(d.json)); have[id] = v; changed = true; } }
   for (const id of Object.keys(have)) if (!(id in idx.v)) { await IDB.del("content", id); delete have[id]; changed = true; }
